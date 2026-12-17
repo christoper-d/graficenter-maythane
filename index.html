@@ -989,60 +989,6 @@
     </section>
 
 
-    <!-- ══════════════ EQUIPO ══════════════ -->
-    <section class="team-section" id="team">
-
-        <div class="team-left">
-            <div class="team-photo">
-                <!-- Reemplazar con: <img src="equipo.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
-                <div class="silhouettes">
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                    <div class="person"><div class="p-head"></div><div class="p-body"></div></div>
-                </div>
-                <span class="team-tag"
-                      data-es="Fotografía del equipo"
-                      data-en="Team photograph"
-                      data-zh="团队照片">
-                    Fotografía del equipo
-                </span>
-            </div>
-        </div>
-
-        <div class="team-right">
-            <div class="quote-mark">"</div>
-
-            <h2 class="quote-heading"
-                data-es="Detrás de cada corte<br>perfecto hay un<br><em>gran equipo.</em>"
-                data-en="Behind every perfect<br>cut, there is a<br><em>great team.</em>"
-                data-zh="每一次完美裁切的<br>背后，都有一支<br><em>卓越的团队。</em>">
-                Detrás de cada corte<br>perfecto hay un<br><em>gran equipo.</em>
-            </h2>
-
-            <div class="quote-rule"></div>
-
-            <p class="quote-body"
-               data-es="Contamos con colaboradores comprometidos que hacen posible cada proyecto con precisión, dedicación y orgullo. Nuestro equipo es nuestra mayor fortaleza — personas que imprimen calidad en cada pieza que sale de nuestras máquinas."
-               data-en="We have committed collaborators who make every project possible with precision, dedication and pride. Our team is our greatest strength — people who imprint quality into every piece that leaves our machines."
-               data-zh="我们拥有一支充满热情的团队，他们以精准、专注和自豪的态度完成每一个项目。我们的团队是我们最大的力量——他们将品质融入每一件从机器中诞生的产品。">
-                Contamos con colaboradores comprometidos que hacen posible cada proyecto con precisión, dedicación y orgullo. Nuestro equipo es nuestra mayor fortaleza — personas que imprimen calidad en cada pieza que sale de nuestras máquinas.
-            </p>
-
-            <p class="quote-footer"
-               data-es="Nuestro equipo · Nuestra esencia"
-               data-en="Our team · Our essence"
-               data-zh="我们的团队 · 我们的核心">
-                Nuestro equipo · Nuestra esencia
-            </p>
-        </div>
-    </section>
-
-
     <!-- ══════════════ EMPRESAS / CLIENTES ══════════════ -->
     <section class="clients-section" id="clients">
         <div class="clients-header">
@@ -1199,7 +1145,7 @@
         }
 
         /* ── Scroll suave con snap JS ─────────────── */
-        const sections = Array.from(document.querySelectorAll('.hero, .team-section, .clients-section'));
+        const sections = Array.from(document.querySelectorAll('.hero, .clients-section'));
         const bar      = document.getElementById('progress-bar');
         let current    = 0;
         let isScrolling = false;
@@ -1266,14 +1212,10 @@
             document.querySelector('.hero').style.opacity = heroOpacity;
         }, { passive: true });
 
-        /* ── Reveal equipo y clientes ─────────────── */
+        /* ── Reveal clientes ──────────────────────── */
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const teamLeft = entry.target.querySelector('.team-left');
-                    const teamRight = entry.target.querySelector('.team-right');
-                    if (teamLeft) teamLeft.classList.add('visible');
-                    if (teamRight) teamRight.classList.add('visible');
                     if (entry.target.classList.contains('clients-section')) {
                         entry.target.classList.add('visible');
                     }
@@ -1282,7 +1224,6 @@
             });
         }, { threshold: 0.18 });
 
-        observer.observe(document.getElementById('team'));
         observer.observe(document.getElementById('clients'));
     </script>
 
